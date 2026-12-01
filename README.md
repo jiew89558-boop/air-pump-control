@@ -75,3 +75,27 @@ python pump_logger.py COM5 experiment_001.csv
 
 # 绘制气压曲线
 python plot_pressure.py experiment_001.csv
+
+```
+## 实验结果
+系统成功实现了气球充放气过程的完整监测。曲线呈现典型的“初始峰值 → 回落 → 稳定膨胀 → 停止后骤降 → 缓慢恢复”阶段性特征。
+
+![压力曲线](data/figures/pressure_curve.png)
+
+## 技术亮点与我的工作
+- **架构设计**：基于 TIM4 时间片调度器管理 6 个周期任务，解决裸机开发中任务阻塞问题。
+- **硬件链路**：完成 HDP500 传感器的 2:1 分压与共地设计，结合 16 次过采样与双点标定，大幅提高精度。
+- **安全逻辑**：设计多级超压保护（启动屏蔽+连续确认+硬阈值），配合 EXTI 急停中断锁存，防止误触发与爆气危险。
+- **全栈开发**：从底层外设驱动、应用层状态机，到自定义帧协议与 Python 上位机全链路独立完成。
+
+## 目录结构
+```text
+├─ App/            应用层 (control, pump, sensor, protocol, ui等)
+├─ Hardware/       外设驱动 (OLED, LED, Key)
+├─ Library/        STM32 标准外设库
+├─ Start/          CMSIS 与启动文件
+├─ System/         延时等系统函数
+├─ User/           main.c、中断、配置
+├─ host/           Python 上位机 (pump_logger, plot_pressure)
+├─ data/           样例 CSV 与压力曲线
+└─ media/          演示 GIF 和视频预留
