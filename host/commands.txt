@@ -1,0 +1,10 @@
+python 'D:\STM32Project\balloon-pump\host\pump_logger.py' COM5 --name pressure_test
+或
+Set-Location 'D:\STM32Project\balloon-pump\host'
+Get-Location
+Test-Path .\pump_logger.py
+python pump_logger.py COM5 --name pressure_test
+
+plot_pressure:
+cd D:\STM32Project\balloon-pump\host
+python plot_pressure.py data\pressure_test_20261022_163555.csv --show

@@ -1,55 +1,60 @@
-# Prerequisites
-*.d
-
-# Object files
+# Keil build outputs
+Objects/
+Listings/
+DebugConfig/
 *.o
-*.ko
-*.obj
-*.elf
-
-# Linker output
-*.ilk
+*.d
+*.crf
+*.axf
+*.lst
+*.lnp
+*.sct
+*.dep
+*.htm
 *.map
-*.exp
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
 *.hex
+*.bin
+*.elf
+*.build_log.htm
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
+# Keil user interface files
+*.uvguix.*
+Project.uvguix.*
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+# Backup directories
+App_backup_*/
 
-# debug information files
-*.dwo
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Excel and large data files
+*.xlsx
+*.xls
+
+# Large videos
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Sensitive files
+secrets.h
+config.local.h
+.env
+*.key
+*.pem
